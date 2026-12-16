@@ -134,5 +134,9 @@ useEffect(()=>{setOk(null);if(s)sb.from('admins').select('user_id').eq('user_id'
 return h`<nav><a class="logo" href="#">CONNIXYZ</a><a class="btn o sm" href="#">← Website</a></nav><div class="adm">
 ${s===undefined?'Loading…':!s?h`<${Login}/>`:ok===null?'Checking…':ok?h`<${Dash}/>`:h`<form><p>Ye account admin nahi hai.</p><br/><button type="button" class="btn" onClick=${()=>sb.auth.signOut()}>Logout</button></form>`}</div>`}
 function App(){const[r,setR]=useState(location.hash);useEffect(()=>{const f=()=>setR(location.hash);addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);return r==='#admin'?h`<${Admin}/>`:h`<${Home}/>`}
-ReactDOM.createRoot(document.getElementById('app')).render(h`<${App}/>`);
+class EB extends React.Component{constructor(p){super(p);this.state={e:null}}static getDerivedStateFromError(e){return{e}}render(){return this.state.e?h`<pre style="color:#fff;padding:90px 16px;white-space:pre-wrap">ERROR: ${String(this.state.e.message||this.state.e)}</pre>`:this.props.children}}
+const showErr=t=>document.body.insertAdjacentHTML('beforeend','<pre style="position:fixed;bottom:0;left:0;right:0;z-index:999;background:#900;color:#fff;padding:10px;white-space:pre-wrap">'+String(t).replace(/</g,'&lt;')+'</pre>');
+addEventListener('error',e=>showErr('JS ERROR: '+e.message));
+addEventListener('unhandledrejection',e=>showErr('PROMISE ERROR: '+((e.reason&&e.reason.message)||e.reason)));
+ReactDOM.createRoot(document.getElementById('app')).render(h`<${EB}><${App}/></${EB}>`);
 </script></body></html>
